@@ -89,6 +89,7 @@ const GeneratorPage = () => {
       });
 
       // Store results in localStorage for the results page
+      console.log('Questions Response:', questionsResponse.data);
       localStorage.setItem('quizResults', JSON.stringify(questionsResponse.data));
       
       setStep(3);

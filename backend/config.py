@@ -14,6 +14,10 @@ class Config:
     # API Keys
     GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY')
     
+    # MongoDB Configuration
+    MONGO_URI = os.environ.get('MONGO_URI', 'mongodb+srv://princerajkumar9430412_db_user:CTVojbJMoSSpZS9o@aibesedtestandquizgener.o4ytprm.mongodb.net/?retryWrites=true&w=majority&ssl=true&ssl_cert_reqs=CERT_NONE')
+    MONGO_DB_NAME = os.environ.get('MONGO_DB_NAME', 'ai_quiz_generator_db')
+    
     # File upload settings
     UPLOAD_FOLDER = 'static/uploads'
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB max file size

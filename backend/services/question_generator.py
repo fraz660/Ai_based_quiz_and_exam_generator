@@ -469,3 +469,231 @@ class QuestionGenerator:
         paper_content.append("")
         
         return "\n".join(paper_content)
+    
+    def generate_custom_questions(self, text: str, entities: Dict[str, Any], 
+                                question_count: int, question_types: Dict[str, int], 
+                                difficulty: str = 'medium') -> Dict[str, List[Dict]]:
+        """
+        Generate custom questions based on specified distribution
+        
+        Args:
+            text: Source text for question generation
+            entities: Extracted entities and topics
+            question_count: Total number of questions to generate
+            question_types: Distribution of question types
+            difficulty: Difficulty level (easy, medium, hard)
+        
+        Returns:
+            Dictionary with generated questions by type
+        """
+        try:
+            logger.info(f"Generating custom questions: {question_count} total, types: {question_types}")
+            
+            # Calculate actual distribution
+            mcq_count = min(question_types.get('mcq', 0), question_count)
+            short_count = min(question_types.get('short', 0), question_count - mcq_count)
+            long_count = min(question_types.get('long', 0), question_count - mcq_count - short_count)
+            
+            logger.info(f"Distribution: MCQ={mcq_count}, Short={short_count}, Long={long_count}")
+            
+            # Adjust if total exceeds question_count
+            total_requested = mcq_count + short_count + long_count
+            if total_requested > question_count:
+                # Proportionally reduce
+                factor = question_count / total_requested
+                mcq_count = int(mcq_count * factor)
+                short_count = int(short_count * factor)
+                long_count = question_count - mcq_count - short_count
+            
+            questions = {
+                'mcq': [],
+                'short': [],
+                'long': []
+            }
+            
+            # Generate MCQ questions
+            if mcq_count > 0:
+                logger.info(f"Generating {mcq_count} MCQ questions")
+                mcq_questions = self._generate_mcq_questions_custom(text, entities, mcq_count, difficulty)
+                questions['mcq'] = mcq_questions
+            
+            # Generate Short Answer questions
+            if short_count > 0:
+                logger.info(f"Generating {short_count} Short Answer questions")
+                short_questions = self._generate_short_questions_custom(text, entities, short_count, difficulty)
+                questions['short'] = short_questions
+            
+            # Generate Long Answer questions
+            if long_count > 0:
+                logger.info(f"Generating {long_count} Long Answer questions")
+                long_questions = self._generate_long_questions_custom(text, entities, long_count, difficulty)
+                questions['long'] = long_questions
+            
+            logger.info(f"Generated {sum(len(q) for q in questions.values())} questions successfully")
+            return questions
+            
+        except Exception as e:
+            logger.error(f"Error generating custom questions: {e}")
+            return {'mcq': [], 'short': [], 'long': []}
+    
+    def _generate_mcq_questions_custom(self, text: str, entities: Dict[str, Any], 
+                                     count: int, difficulty: str) -> List[Dict]:
+        """Generate MCQ questions with custom parameters"""
+        try:
+            # Use improved generator for better quality
+            questions = self.improved_generator.generate_mcq_questions(
+                text, entities, count, difficulty
+            )
+            
+            # Format for admin panel
+            formatted_questions = []
+            for q in questions:
+                formatted_q = {
+                    'question': q.get('question', ''),
+                    'answer': q.get('correct_answer', ''),
+                    'marks': q.get('marks', 2),
+                    'options': q.get('options', []),
+                    'correct_option': q.get('correct_option', 0)
+                }
+                formatted_questions.append(formatted_q)
+            
+            # Ensure we always return the requested count using fallbacks
+            missing = max(0, count - len(formatted_questions))
+            if missing > 0:
+                # Use improved generator fallback MCQs (generic templates)
+                fallback_mcqs = []
+                try:
+                    fallback_mcqs = self.improved_generator._generate_fallback_mcq([])
+                except Exception as e:
+                    logger.warning(f"Fallback MCQ generation via improved generator failed: {e}")
+                    fallback_mcqs = []
+
+                for i, fb in enumerate(fallback_mcqs[:missing]):
+                    # Map dict options {A:...,B:...,C:...,D:...} to array [..]
+                    options_dict = fb.get('options', {})
+                    options_list = [
+                        options_dict.get('A', 'Option A'),
+                        options_dict.get('B', 'Option B'),
+                        options_dict.get('C', 'Option C'),
+                        options_dict.get('D', 'Option D'),
+                    ]
+                    correct_letter = fb.get('correct_answer', 'A')
+                    correct_index = 'ABCD'.find(correct_letter)
+                    if correct_index < 0:
+                        correct_index = 0
+
+                    formatted_questions.append({
+                        'question': fb.get('question', f'MCQ Question {len(formatted_questions)+1}'),
+                        'answer': options_list[correct_index] if 0 <= correct_index < len(options_list) else '',
+                        'marks': fb.get('marks', 2),
+                        'options': options_list,
+                        'correct_option': correct_index
+                    })
+
+            return formatted_questions
+            
+        except Exception as e:
+            logger.error(f"Error generating custom MCQ questions: {e}")
+            # Absolute fallback
+            fallback: List[Dict] = []
+            for i in range(count):
+                fallback.append({
+                    'question': f'What is a key concept from the content? (Question {i+1})',
+                    'answer': 'Key concept from content',
+                    'marks': 2,
+                    'options': ['Option A', 'Option B', 'Option C', 'Option D'],
+                    'correct_option': 0
+                })
+            return fallback
+    
+    def _generate_short_questions_custom(self, text: str, entities: Dict[str, Any], 
+                                       count: int, difficulty: str) -> List[Dict]:
+        """Generate Short Answer questions with custom parameters"""
+        try:
+            questions = self.improved_generator.generate_short_questions(
+                text, entities, count, difficulty
+            )
+            
+            # Format for admin panel
+            formatted_questions = []
+            for q in questions:
+                formatted_q = {
+                    'question': q.get('question', ''),
+                    'answer': q.get('correct_answer', ''),
+                    'marks': q.get('marks', 4)
+                }
+                formatted_questions.append(formatted_q)
+            
+            # Ensure requested count using fallbacks
+            missing = max(0, count - len(formatted_questions))
+            if missing > 0:
+                fallback_short = []
+                try:
+                    fallback_short = self.improved_generator._generate_fallback_short([])
+                except Exception as e:
+                    logger.warning(f"Fallback short generation failed: {e}")
+                    fallback_short = []
+
+                for i, fb in enumerate(fallback_short[:missing]):
+                    formatted_questions.append({
+                        'question': fb.get('question', f'Short Answer Question {len(formatted_questions)+1}'),
+                        'answer': fb.get('sample_answer', 'Brief answer'),
+                        'marks': fb.get('marks', 4)
+                    })
+
+            return formatted_questions
+            
+        except Exception as e:
+            logger.error(f"Error generating custom Short Answer questions: {e}")
+            # Absolute fallback
+            return [{
+                'question': f'Explain a key concept from the content. (Question {i+1})',
+                'answer': 'Brief explanation of key concept',
+                'marks': 4
+            } for i in range(count)]
+    
+    def _generate_long_questions_custom(self, text: str, entities: Dict[str, Any], 
+                                      count: int, difficulty: str) -> List[Dict]:
+        """Generate Long Answer questions with custom parameters"""
+        try:
+            questions = self.improved_generator.generate_long_questions(
+                text, entities, count, difficulty
+            )
+            
+            # Format for admin panel
+            formatted_questions = []
+            for q in questions:
+                formatted_q = {
+                    'question': q.get('question', ''),
+                    'answer': q.get('correct_answer', ''),
+                    'marks': q.get('marks', 12)
+                }
+                formatted_questions.append(formatted_q)
+            
+            # Ensure requested count using fallbacks
+            missing = max(0, count - len(formatted_questions))
+            if missing > 0:
+                fallback_long = []
+                try:
+                    fallback_long = self.improved_generator._generate_fallback_long([])
+                except Exception as e:
+                    logger.warning(f"Fallback long generation failed: {e}")
+                    fallback_long = []
+
+                for i, fb in enumerate(fallback_long[:missing]):
+                    formatted_questions.append({
+                        'question': fb.get('question', f'Long Answer Question {len(formatted_questions)+1}'),
+                        'answer': fb.get('sample_answer', 'Detailed answer'),
+                        'marks': fb.get('marks', 12)
+                    })
+
+            return formatted_questions
+            
+        except Exception as e:
+            logger.error(f"Error generating custom Long Answer questions: {e}")
+            # Absolute fallback
+            return [{
+                'question': f'Analyze and discuss a key concept from the content in detail. (Question {i+1})',
+                'answer': 'Detailed analysis and discussion',
+                'marks': 12
+            } for i in range(count)]

@@ -1,0 +1,131 @@
+[
+  {
+    "id": "887b1735-bbea-41ff-8d4e-cae6bc7e16ac",
+    "test_id": "69f0dd83-a4dd-4037-b2f7-fdda43ecb9ef",
+    "student_id": "230101120270",
+    "student_name": "Prince Kumar",
+    "answers": {
+      "q_10": "Python supports OOP using class and object. Key concepts:\n\nClass: Blueprint of objects\n\nObject: Instance of a class\n\nInheritance: One class can inherit from another\n\nEncapsulation: Hiding internal details\n\nPolymorphism: Same method with different implementations\n\nExample:\n\nclass Animal:\n    def speak(self):\n        return \"This is an animal\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof!\"\n\nd = Dog()\nprint(d.speak())   # Output: Woof!",
+      "q_1": "Python is a high-level, interpreted, and general-purpose programming language that is easy to learn and widely used for web development, data science, automation, and AI.",
+      "q_2": "Python was developed by Guido van Rossum in 1991.",
+      "q_3": "Easy to learn, interpreted, dynamically typed, object-oriented, portable, and has a huge standard library.",
+      "q_4": "A list is mutable (can be changed), while a tuple is immutable (cannot be changed after creation).",
+      "q_5": "PEP 8 is the official style guide for writing clean and readable Python code.",
+      "q_6": "Python 2 is legacy and no longer supported, while Python 3 is the present and future of Python.\n\nprint is a statement in Python 2 but a function in Python 3.\n\nStrings are ASCII by default in Python 2, but Unicode in Python 3.\n\nDivision of integers: In Python 2 \u2192 5/2 = 2, in Python 3 \u2192 5/2 = 2.5.",
+      "q_7": "Python has the following major data types:\n\nNumeric \u2192 int, float, complex\n\nSequence \u2192 list, tuple, range\n\nText \u2192 str\n\nSet \u2192 set, frozenset\n\nMapping \u2192 dict\n\nBoolean \u2192 True, False\nExample:\n\nx = 10        # int\ny = 3.14      # float\nz = \"Hello\"   # string\na = [1,2,3]   # list\nb = (4,5,6)   # tuple\nc = {1,2,3}   # set\nd = {\"name\":\"Python\"}  # dict",
+      "q_8": "A function is a block of reusable code that performs a specific task.\nSyntax:\n\ndef function_name(parameters):\n    # block of code\n    return result\n\n\nExample:\n\ndef add(a, b):\n    return a + b\n\nprint(add(5, 3))   # Output: 8",
+      "q_9": "Module: A Python file (.py) containing functions, classes, or variables.\n\ud83d\udc49 Package: A collection of modules in a directory with an __init__.py file.\n\nExample (module):\n\n# mymodule.py\ndef greet(name):\n    return \"Hello, \" + name\n\n# main.py\nimport mymodule\nprint(mymodule.greet(\"Prince\"))"
+    },
+    "evaluation": {
+      "question_results": [
+        {
+          "question_id": "q_1",
+          "question_text": "What is Python?",
+          "correct_answer": "Python is a high-level, interpreted, and general-purpose programming language that is easy to learn and widely used for web development, data science, automation, and AI.",
+          "student_answer": "Python is a high-level, interpreted, and general-purpose programming language that is easy to learn and widely used for web development, data science, automation, and AI.",
+          "similarity_score": 0.0,
+          "max_marks": 4,
+          "earned_marks": 0.0,
+          "is_correct": false
+        },
+        {
+          "question_id": "q_2",
+          "question_text": "Who developed Python and when?",
+          "correct_answer": "Python was developed by Guido van Rossum in 1991.",
+          "student_answer": "Python was developed by Guido van Rossum in 1991.",
+          "similarity_score": 0.0,
+          "max_marks": 2,
+          "earned_marks": 0.0,
+          "is_correct": false
+        },
+        {
+          "question_id": "q_3",
+          "question_text": "What are Python\u2019s key features?",
+          "correct_answer": "Easy to learn, interpreted, dynamically typed, object-oriented, portable, and has a huge standard library",
+          "student_answer": "Easy to learn, interpreted, dynamically typed, object-oriented, portable, and has a huge standard library.",
+          "similarity_score": 0.0,
+          "max_marks": 3,
+          "earned_marks": 0.0,
+          "is_correct": false
+        },
+        {
+          "question_id": "q_4",
+          "question_text": "What is the difference between a list and a tuple in Python?",
+          "correct_answer": "A list is mutable (can be changed), while a tuple is immutable (cannot be changed after creation)",
+          "student_answer": "A list is mutable (can be changed), while a tuple is immutable (cannot be changed after creation).",
+          "similarity_score": 0.0,
+          "max_marks": 1,
+          "earned_marks": 0.0,
+          "is_correct": false
+        },
+        {
+          "question_id": "q_5",
+          "question_text": "What is PEP 8 in Python?",
+          "correct_answer": "PEP 8 is the official style guide for writing clean and readable Python code.",
+          "student_answer": "PEP 8 is the official style guide for writing clean and readable Python code.",
+          "similarity_score": 0.0,
+          "max_marks": 5,
+          "earned_marks": 0.0,
+          "is_correct": false
+        },
+        {
+          "question_id": "q_6",
+          "question_text": "Explain the difference between Python 2 and Python 3.",
+          "correct_answer": "Python 2 is legacy and no longer supported, while Python 3 is the present and future of Python.\n\nprint is a statement in Python 2 but a function in Python 3.\n\nStrings are ASCII by default in Python 2, but Unicode in Python 3.\n\nDivision of integers: In Python 2 \u2192 5/2 = 2, in Python 3 \u2192 5/2 = 2.5.",
+          "student_answer": "Python 2 is legacy and no longer supported, while Python 3 is the present and future of Python.\n\nprint is a statement in Python 2 but a function in Python 3.\n\nStrings are ASCII by default in Python 2, but Unicode in Python 3.\n\nDivision of integers: In Python 2 \u2192 5/2 = 2, in Python 3 \u2192 5/2 = 2.5.",
+          "similarity_score": 0.0,
+          "max_marks": 5,
+          "earned_marks": 0.0,
+          "is_correct": false
+        },
+        {
+          "question_id": "q_7",
+          "question_text": "Explain the different data types in Python with examples.",
+          "correct_answer": "Python has the following major data types:\n\nNumeric \u2192 int, float, complex\n\nSequence \u2192 list, tuple, range\n\nText \u2192 str\n\nSet \u2192 set, frozenset\n\nMapping \u2192 dict\n\nBoolean \u2192 True, False\nExample:\n\nx = 10        # int\ny = 3.14      # float\nz = \"Hello\"   # string\na = [1,2,3]   # list\nb = (4,5,6)   # tuple\nc = {1,2,3}   # set\nd = {\"name\":\"Python\"}  # dict",
+          "student_answer": "Python has the following major data types:\n\nNumeric \u2192 int, float, complex\n\nSequence \u2192 list, tuple, range\n\nText \u2192 str\n\nSet \u2192 set, frozenset\n\nMapping \u2192 dict\n\nBoolean \u2192 True, False\nExample:\n\nx = 10        # int\ny = 3.14      # float\nz = \"Hello\"   # string\na = [1,2,3]   # list\nb = (4,5,6)   # tuple\nc = {1,2,3}   # set\nd = {\"name\":\"Python\"}  # dict",
+          "similarity_score": 0.0,
+          "max_marks": 5,
+          "earned_marks": 0.0,
+          "is_correct": false
+        },
+        {
+          "question_id": "q_8",
+          "question_text": "What are Python functions? Explain with an example.",
+          "correct_answer": "A function is a block of reusable code that performs a specific task.\nSyntax:\n\ndef function_name(parameters):\n    # block of code\n    return result\n\n\nExample:\n\ndef add(a, b):\n    return a + b\n\nprint(add(5, 3))   # Output: 8",
+          "student_answer": "A function is a block of reusable code that performs a specific task.\nSyntax:\n\ndef function_name(parameters):\n    # block of code\n    return result\n\n\nExample:\n\ndef add(a, b):\n    return a + b\n\nprint(add(5, 3))   # Output: 8",
+          "similarity_score": 0.0,
+          "max_marks": 5,
+          "earned_marks": 0.0,
+          "is_correct": false
+        },
+        {
+          "question_id": "q_9",
+          "question_text": "What are Python modules and packages? Give an example.",
+          "correct_answer": "Module: A Python file (.py) containing functions, classes, or variables.\n\ud83d\udc49 Package: A collection of modules in a directory with an __init__.py file.\n\nExample (module):\n\n# mymodule.py\ndef greet(name):\n    return \"Hello, \" + name\n\n# main.py\nimport mymodule\nprint(mymodule.greet(\"Prince\"))",
+          "student_answer": "Module: A Python file (.py) containing functions, classes, or variables.\n\ud83d\udc49 Package: A collection of modules in a directory with an __init__.py file.\n\nExample (module):\n\n# mymodule.py\ndef greet(name):\n    return \"Hello, \" + name\n\n# main.py\nimport mymodule\nprint(mymodule.greet(\"Prince\"))",
+          "similarity_score": 0.0,
+          "max_marks": 5,
+          "earned_marks": 0.0,
+          "is_correct": false
+        },
+        {
+          "question_id": "q_10",
+          "question_text": "Explain Object-Oriented Programming (OOP) concepts in Python with examples.",
+          "correct_answer": "Python supports OOP using class and object. Key concepts:\n\nClass: Blueprint of objects\n\nObject: Instance of a class\n\nInheritance: One class can inherit from another\n\nEncapsulation: Hiding internal details\n\nPolymorphism: Same method with different implementations\n\nExample:\n\nclass Animal:\n    def speak(self):\n        return \"This is an animal\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof!\"\n\nd = Dog()\nprint(d.speak())   # Output: Woof!",
+          "student_answer": "Python supports OOP using class and object. Key concepts:\n\nClass: Blueprint of objects\n\nObject: Instance of a class\n\nInheritance: One class can inherit from another\n\nEncapsulation: Hiding internal details\n\nPolymorphism: Same method with different implementations\n\nExample:\n\nclass Animal:\n    def speak(self):\n        return \"This is an animal\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof!\"\n\nd = Dog()\nprint(d.speak())   # Output: Woof!",
+          "similarity_score": 0.0,
+          "max_marks": 5,
+          "earned_marks": 0.0,
+          "is_correct": false
+        }
+      ],
+      "total_score": 0.0,
+      "max_score": 40,
+      "percentage": 0.0
+    },
+    "total_score": 0.0,
+    "max_score": 40,
+    "percentage": 0.0,
+    "submitted_at": "2025-08-29T10:11:29.728664"
+  }
+]

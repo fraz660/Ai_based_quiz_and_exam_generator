@@ -24,11 +24,15 @@ api.interceptors.request.use(
 // Response interceptor for error handling
 api.interceptors.response.use(
   (response) => {
-    console.log(`Response from ${response.config.url}:`, response.status);
+    console.log(`✅ Response from ${response.config.url}:`, response.status);
+    console.log('Response data:', response.data);
     return response;
   },
   (error) => {
-    console.error('Response error:', error);
+    console.error('❌ Response error from', error.config?.url);
+    console.error('Error status:', error.response?.status);
+    console.error('Error data:', error.response?.data);
+    console.error('Error message:', error.message);
     
     if (error.response) {
       // Server responded with error status
@@ -75,6 +79,18 @@ export const uploadFile = (formData) => {
 export const generateQuestions = (data) => {
   return api.post('/api/generate-questions', data, {
     timeout: 240000, // 4 minutes for question generation
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+};
+
+export const generateQuestionsAdmin = (data) => {
+  return api.post('/api/admin/generate-questions', data, {
+    timeout: 240000, // 4 minutes for question generation
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
   });
 };
 
@@ -120,6 +136,62 @@ export const generateTopicQuestions = (data) => {
   return api.post('/api/generate-topic-questions', data, {
     timeout: 240000, // 4 minutes for question generation
   });
+};
+
+// ==================== TEST FEATURE API FUNCTIONS ====================
+
+/**
+ * Get all available tests
+ */
+export const getAllTests = () => {
+  return api.get('/api/tests');
+};
+
+/**
+ * Get a specific test by ID
+ * @param {string} testId - ID of the test
+ */
+export const getTest = (testId) => {
+  console.log('API: getTest called with testId:', testId);
+  const url = `/api/tests/${testId}/student`;
+  console.log('API: Making request to URL:', url);
+  return api.get(url);
+};
+
+/**
+ * Create a new test (Admin only)
+ * @param {Object} testData - Test data including title, questions, etc.
+ */
+export const createTest = (testData) => {
+  return api.post('/api/tests', testData, {
+    timeout: 60000, // 1 minute for test creation
+  });
+};
+
+/**
+ * Submit test answers for evaluation
+ * @param {string} testId - ID of the test
+ * @param {Object} answers - Student answers and metadata
+ */
+export const submitTestAnswers = (testId, answers) => {
+  return api.post(`/api/tests/${testId}/submit`, answers, {
+    timeout: 120000, // 2 minutes for answer evaluation
+  });
+};
+
+/**
+ * Get results for a specific test
+ * @param {string} testId - ID of the test
+ */
+export const getTestResults = (testId) => {
+  return api.get(`/api/tests/${testId}/results`);
+};
+
+/**
+ * Get all test results
+ */
+export const getAllResults = () => {
+  return api.get('/api/results');
 };
 
 // Utility functions

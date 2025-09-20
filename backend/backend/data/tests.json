@@ -1,0 +1,75 @@
+[
+  {
+    "id": "69f0dd83-a4dd-4037-b2f7-fdda43ecb9ef",
+    "title": "CUTM",
+    "description": "This is a Python programming test",
+    "subject": "python",
+    "total_marks": 40,
+    "duration_minutes": 60,
+    "questions": [
+      {
+        "question": "What is Python?",
+        "correct_answer": "Python is a high-level, interpreted, and general-purpose programming language that is easy to learn and widely used for web development, data science, automation, and AI.",
+        "marks": 4,
+        "id": "q_1"
+      },
+      {
+        "question": "Who developed Python and when?",
+        "correct_answer": "Python was developed by Guido van Rossum in 1991.",
+        "marks": 2,
+        "id": "q_2"
+      },
+      {
+        "question": "What are Python\u2019s key features?",
+        "correct_answer": "Easy to learn, interpreted, dynamically typed, object-oriented, portable, and has a huge standard library",
+        "marks": 3,
+        "id": "q_3"
+      },
+      {
+        "question": "What is the difference between a list and a tuple in Python?",
+        "correct_answer": "A list is mutable (can be changed), while a tuple is immutable (cannot be changed after creation)",
+        "marks": 1,
+        "id": "q_4"
+      },
+      {
+        "question": "What is PEP 8 in Python?",
+        "correct_answer": "PEP 8 is the official style guide for writing clean and readable Python code.",
+        "marks": 5,
+        "id": "q_5"
+      },
+      {
+        "question": "Explain the difference between Python 2 and Python 3.",
+        "correct_answer": "Python 2 is legacy and no longer supported, while Python 3 is the present and future of Python.\n\nprint is a statement in Python 2 but a function in Python 3.\n\nStrings are ASCII by default in Python 2, but Unicode in Python 3.\n\nDivision of integers: In Python 2 \u2192 5/2 = 2, in Python 3 \u2192 5/2 = 2.5.",
+        "marks": 5,
+        "id": "q_6"
+      },
+      {
+        "question": "Explain the different data types in Python with examples.",
+        "correct_answer": "Python has the following major data types:\n\nNumeric \u2192 int, float, complex\n\nSequence \u2192 list, tuple, range\n\nText \u2192 str\n\nSet \u2192 set, frozenset\n\nMapping \u2192 dict\n\nBoolean \u2192 True, False\nExample:\n\nx = 10        # int\ny = 3.14      # float\nz = \"Hello\"   # string\na = [1,2,3]   # list\nb = (4,5,6)   # tuple\nc = {1,2,3}   # set\nd = {\"name\":\"Python\"}  # dict",
+        "marks": 5,
+        "id": "q_7"
+      },
+      {
+        "question": "What are Python functions? Explain with an example.",
+        "correct_answer": "A function is a block of reusable code that performs a specific task.\nSyntax:\n\ndef function_name(parameters):\n    # block of code\n    return result\n\n\nExample:\n\ndef add(a, b):\n    return a + b\n\nprint(add(5, 3))   # Output: 8",
+        "marks": 5,
+        "id": "q_8"
+      },
+      {
+        "question": "What are Python modules and packages? Give an example.",
+        "correct_answer": "Module: A Python file (.py) containing functions, classes, or variables.\n\ud83d\udc49 Package: A collection of modules in a directory with an __init__.py file.\n\nExample (module):\n\n# mymodule.py\ndef greet(name):\n    return \"Hello, \" + name\n\n# main.py\nimport mymodule\nprint(mymodule.greet(\"Prince\"))",
+        "marks": 5,
+        "id": "q_9"
+      },
+      {
+        "question": "Explain Object-Oriented Programming (OOP) concepts in Python with examples.",
+        "correct_answer": "Python supports OOP using class and object. Key concepts:\n\nClass: Blueprint of objects\n\nObject: Instance of a class\n\nInheritance: One class can inherit from another\n\nEncapsulation: Hiding internal details\n\nPolymorphism: Same method with different implementations\n\nExample:\n\nclass Animal:\n    def speak(self):\n        return \"This is an animal\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof!\"\n\nd = Dog()\nprint(d.speak())   # Output: Woof!",
+        "marks": 5,
+        "id": "q_10"
+      }
+    ],
+    "created_at": "2025-08-29T10:07:38.542113",
+    "created_by": "admin",
+    "is_active": true
+  }
+]

@@ -29,8 +29,11 @@ const ResultsPage = () => {
     }
     
     try {
-      setResults(JSON.parse(savedResults));
+      const parsedResults = JSON.parse(savedResults);
+      console.log('Parsed Results:', parsedResults);
+      setResults(parsedResults);
     } catch (error) {
+      console.error('Parse Error:', error);
       toast.error('Invalid results data');
       navigate('/generate');
     }
@@ -79,6 +82,30 @@ const ResultsPage = () => {
   }
 
   const { questions, marks_distribution } = results;
+  
+  // Defensive programming - check if data exists
+  if (!questions || !marks_distribution) {
+    console.log('Validation failed:', { questions, marks_distribution });
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-red-600 text-xl mb-4">⚠️</div>
+          <h2 className="text-xl font-semibold text-gray-900 mb-2">Invalid Results Data</h2>
+          <p className="text-gray-600 mb-4">The results data is corrupted or incomplete.</p>
+          <div className="text-xs text-gray-500 mb-4">
+            Questions: {questions ? 'Present' : 'Missing'}<br/>
+            Marks Distribution: {marks_distribution ? 'Present' : 'Missing'}
+          </div>
+          <button
+            onClick={() => navigate('/generate')}
+            className="btn-primary"
+          >
+            Generate New Questions
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
@@ -147,7 +174,7 @@ const ResultsPage = () => {
             <div className="card-body text-center">
               <Target className="h-8 w-8 text-blue-600 mx-auto mb-2" />
               <div className="text-2xl font-bold text-gray-900">
-                {marks_distribution.total}
+                {marks_distribution.total || 0}
               </div>
               <div className="text-sm text-gray-600">Total Marks</div>
             </div>
@@ -157,7 +184,7 @@ const ResultsPage = () => {
             <div className="card-body text-center">
               <CheckCircle className="h-8 w-8 text-green-600 mx-auto mb-2" />
               <div className="text-2xl font-bold text-gray-900">
-                {questions.mcq.length + questions.short.length + questions.long.length}
+                {(questions.mcq?.length || 0) + (questions.short?.length || 0) + (questions.long?.length || 0)}
               </div>
               <div className="text-sm text-gray-600">Total Questions</div>
             </div>
@@ -192,10 +219,10 @@ const ResultsPage = () => {
               <div className="text-center">
                 <div className="bg-blue-100 p-4 rounded-lg">
                   <div className="text-xl font-bold text-blue-600">
-                    {marks_distribution.mcq} marks
+                    {marks_distribution.mcq || 0} marks
                   </div>
                   <div className="text-sm text-gray-600">
-                    Section A: MCQ ({questions.mcq.length} × 2)
+                    Section A: MCQ ({(questions.mcq?.length || 0)} × 2)
                   </div>
                 </div>
               </div>
@@ -203,10 +230,10 @@ const ResultsPage = () => {
               <div className="text-center">
                 <div className="bg-green-100 p-4 rounded-lg">
                   <div className="text-xl font-bold text-green-600">
-                    {marks_distribution.short} marks
+                    {marks_distribution.short || 0} marks
                   </div>
                   <div className="text-sm text-gray-600">
-                    Section B: Short ({questions.short.length} × 4)
+                    Section B: Short ({(questions.short?.length || 0)} × 4)
                   </div>
                 </div>
               </div>
@@ -214,10 +241,10 @@ const ResultsPage = () => {
               <div className="text-center">
                 <div className="bg-purple-100 p-4 rounded-lg">
                   <div className="text-xl font-bold text-purple-600">
-                    {marks_distribution.long} marks
+                    {marks_distribution.long || 0} marks
                   </div>
                   <div className="text-sm text-gray-600">
-                    Section C: Long ({questions.long.length} × 12)
+                    Section C: Long ({(questions.long?.length || 0)} × 12)
                   </div>
                 </div>
               </div>
@@ -231,14 +258,14 @@ const ResultsPage = () => {
           <div className="card">
             <div className="card-header">
               <h2 className="text-xl font-semibold text-gray-900">
-                Section A: Multiple Choice Questions ({marks_distribution.mcq} marks)
+                Section A: Multiple Choice Questions ({marks_distribution.mcq || 0} marks)
               </h2>
               <p className="text-sm text-gray-600 mt-1">
                 Choose the correct answer for each question
               </p>
             </div>
             <div className="card-body space-y-6">
-              {questions.mcq.map((q, index) => (
+              {(questions.mcq || []).map((q, index) => (
                 <div key={index} className="border-b border-gray-200 pb-4 last:border-b-0">
                   <h3 className="font-medium text-gray-900 mb-3">
                     Q{index + 1}. {q.question} ({q.marks} marks)
@@ -276,14 +303,14 @@ const ResultsPage = () => {
           <div className="card">
             <div className="card-header">
               <h2 className="text-xl font-semibold text-gray-900">
-                Section B: Short Answer Questions ({marks_distribution.short} marks)
+                Section B: Short Answer Questions ({marks_distribution.short || 0} marks)
               </h2>
               <p className="text-sm text-gray-600 mt-1">
                 Answer in 2-4 sentences
               </p>
             </div>
             <div className="card-body space-y-6">
-              {questions.short.map((q, index) => (
+              {(questions.short || []).map((q, index) => (
                 <div key={index} className="border-b border-gray-200 pb-4 last:border-b-0">
                   <h3 className="font-medium text-gray-900 mb-3">
                     Q{index + 11}. {q.question} ({q.marks} marks)
@@ -315,14 +342,14 @@ const ResultsPage = () => {
           <div className="card">
             <div className="card-header">
               <h2 className="text-xl font-semibold text-gray-900">
-                Section C: Long Answer Questions ({marks_distribution.long} marks)
+                Section C: Long Answer Questions ({marks_distribution.long || 0} marks)
               </h2>
               <p className="text-sm text-gray-600 mt-1">
                 Answer in detail with examples
               </p>
             </div>
             <div className="card-body space-y-6">
-              {questions.long.map((q, index) => (
+              {(questions.long || []).map((q, index) => (
                 <div key={index} className="border-b border-gray-200 pb-4 last:border-b-0">
                   <h3 className="font-medium text-gray-900 mb-3">
                     Q{index + 16}. {q.question} ({q.marks} marks)

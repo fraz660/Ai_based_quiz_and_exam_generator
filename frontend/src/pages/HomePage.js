@@ -10,7 +10,9 @@ import {
   Clock, 
   CheckCircle,
   ArrowRight,
-  Sparkles
+  Sparkles,
+  ClipboardList,
+  Users
 } from 'lucide-react';
 
 const HomePage = () => {
@@ -110,10 +112,18 @@ const HomePage = () => {
                 <Target className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
-                to="/about"
-                className="btn-secondary btn-lg min-w-[200px]"
+                to="/tests"
+                className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 group min-w-[200px] flex items-center justify-center"
               >
-                Learn More
+                Take Test
+                <ClipboardList className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link
+                to="/admin"
+                className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 group min-w-[200px] flex items-center justify-center"
+              >
+                Admin Panel
+                <Users className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
 

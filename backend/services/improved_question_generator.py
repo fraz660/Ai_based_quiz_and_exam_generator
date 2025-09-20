@@ -495,3 +495,219 @@ class ImprovedQuestionGenerator:
                 'error': error_message
             }
         }
+    
+    def generate_mcq_questions(self, text: str, entities: Dict[str, Any], count: int, difficulty: str = 'medium') -> List[Dict]:
+        """Generate MCQ questions with custom parameters"""
+        try:
+            logger.info(f"Generating {count} MCQ questions with difficulty: {difficulty}")
+            
+            # Use Gemini to generate MCQ questions
+            prompt = f"""
+            Generate {count} high-quality multiple choice questions based on the following content:
+            
+            Content: {text[:2000]}
+            
+            Difficulty Level: {difficulty}
+            
+            Requirements:
+            1. Each question should have exactly 4 options (A, B, C, D)
+            2. Only one option should be correct
+            3. Options should be realistic and plausible
+            4. Questions should test understanding, not just memorization
+            5. Format each question as JSON with: question, options (array), correct_answer, correct_option (0-3)
+            
+            Return only valid JSON array format.
+            """
+            
+            response = self.gemini_service.generate_content(prompt)
+            
+            # Parse response and format questions
+            questions = []
+            try:
+                # Try to extract JSON from response
+                import json
+                import re
+                
+                # Find JSON array in response
+                json_match = re.search(r'\[.*\]', response, re.DOTALL)
+                if json_match:
+                    questions_data = json.loads(json_match.group())
+                    
+                    for i, q_data in enumerate(questions_data[:count]):
+                        question = {
+                            'question': q_data.get('question', f'MCQ Question {i+1}'),
+                            'correct_answer': q_data.get('correct_answer', ''),
+                            'marks': 2,
+                            'options': q_data.get('options', ['Option A', 'Option B', 'Option C', 'Option D']),
+                            'correct_option': q_data.get('correct_option', 0)
+                        }
+                        questions.append(question)
+                else:
+                    # Fallback: create simple questions
+                    for i in range(count):
+                        question = {
+                            'question': f'What is a key concept from the content? (Question {i+1})',
+                            'correct_answer': 'Key concept from content',
+                            'marks': 2,
+                            'options': ['Option A', 'Option B', 'Option C', 'Option D'],
+                            'correct_option': 0
+                        }
+                        questions.append(question)
+                        
+            except Exception as e:
+                logger.error(f"Error parsing MCQ response: {e}")
+                # Create fallback questions
+                for i in range(count):
+                    question = {
+                        'question': f'What is a key concept from the content? (Question {i+1})',
+                        'correct_answer': 'Key concept from content',
+                        'marks': 2,
+                        'options': ['Option A', 'Option B', 'Option C', 'Option D'],
+                        'correct_option': 0
+                    }
+                    questions.append(question)
+            
+            logger.info(f"Generated {len(questions)} MCQ questions")
+            return questions
+            
+        except Exception as e:
+            logger.error(f"Error generating MCQ questions: {e}")
+            return []
+    
+    def generate_short_questions(self, text: str, entities: Dict[str, Any], count: int, difficulty: str = 'medium') -> List[Dict]:
+        """Generate Short Answer questions with custom parameters"""
+        try:
+            logger.info(f"Generating {count} Short Answer questions with difficulty: {difficulty}")
+            
+            # Use Gemini to generate short answer questions
+            prompt = f"""
+            Generate {count} high-quality short answer questions based on the following content:
+            
+            Content: {text[:2000]}
+            
+            Difficulty Level: {difficulty}
+            
+            Requirements:
+            1. Questions should require brief, concise answers (2-3 sentences)
+            2. Questions should test understanding and application
+            3. Format each question as JSON with: question, correct_answer
+            
+            Return only valid JSON array format.
+            """
+            
+            response = self.gemini_service.generate_content(prompt)
+            
+            # Parse response and format questions
+            questions = []
+            try:
+                import json
+                import re
+                
+                # Find JSON array in response
+                json_match = re.search(r'\[.*\]', response, re.DOTALL)
+                if json_match:
+                    questions_data = json.loads(json_match.group())
+                    
+                    for i, q_data in enumerate(questions_data[:count]):
+                        question = {
+                            'question': q_data.get('question', f'Short Answer Question {i+1}'),
+                            'correct_answer': q_data.get('correct_answer', 'Brief answer'),
+                            'marks': 4
+                        }
+                        questions.append(question)
+                else:
+                    # Fallback: create simple questions
+                    for i in range(count):
+                        question = {
+                            'question': f'Explain a key concept from the content. (Question {i+1})',
+                            'correct_answer': 'Brief explanation of key concept',
+                            'marks': 4
+                        }
+                        questions.append(question)
+                        
+            except Exception as e:
+                logger.error(f"Error parsing Short Answer response: {e}")
+                # Create fallback questions
+                for i in range(count):
+                    question = {
+                        'question': f'Explain a key concept from the content. (Question {i+1})',
+                        'correct_answer': 'Brief explanation of key concept',
+                        'marks': 4
+                    }
+                    questions.append(question)
+            
+            logger.info(f"Generated {len(questions)} Short Answer questions")
+            return questions
+            
+        except Exception as e:
+            logger.error(f"Error generating Short Answer questions: {e}")
+            return []
+    
+    def generate_long_questions(self, text: str, entities: Dict[str, Any], count: int, difficulty: str = 'medium') -> List[Dict]:
+        """Generate Long Answer questions with custom parameters"""
+        try:
+            logger.info(f"Generating {count} Long Answer questions with difficulty: {difficulty}")
+            
+            # Use Gemini to generate long answer questions
+            prompt = f"""
+            Generate {count} high-quality long answer questions based on the following content:
+            
+            Content: {text[:2000]}
+            
+            Difficulty Level: {difficulty}
+            
+            Requirements:
+            1. Questions should require detailed, comprehensive answers (paragraphs)
+            2. Questions should test analysis, synthesis, and critical thinking
+            3. Format each question as JSON with: question, correct_answer
+            
+            Return only valid JSON array format.
+            """
+            
+            response = self.gemini_service.generate_content(prompt)
+            
+            # Parse response and format questions
+            questions = []
+            try:
+                import json
+                import re
+                
+                # Find JSON array in response
+                json_match = re.search(r'\[.*\]', response, re.DOTALL)
+                if json_match:
+                    questions_data = json.loads(json_match.group())
+                    
+                    for i, q_data in enumerate(questions_data[:count]):
+                        question = {
+                            'question': q_data.get('question', f'Long Answer Question {i+1}'),
+                            'correct_answer': q_data.get('correct_answer', 'Detailed answer'),
+                            'marks': 12
+                        }
+                        questions.append(question)
+                else:
+                    # Fallback: create simple questions
+                    for i in range(count):
+                        question = {
+                            'question': f'Analyze and discuss a key concept from the content in detail. (Question {i+1})',
+                            'correct_answer': 'Detailed analysis and discussion',
+                            'marks': 12
+                        }
+                        questions.append(question)
+                        
+            except Exception as e:
+                logger.error(f"Error parsing Long Answer response: {e}")
+                # Create fallback questions
+                for i in range(count):
+                    question = {
+                        'question': f'Analyze and discuss a key concept from the content in detail. (Question {i+1})',
+                        'correct_answer': 'Detailed analysis and discussion',
+                        'marks': 12
+                    }
+                    questions.append(question)
+            
+            logger.info(f"Generated {len(questions)} Long Answer questions")
+            return questions
+            
+        except Exception as e:
+            logger.error(f"Error generating Long Answer questions: {e}")
+            return []
